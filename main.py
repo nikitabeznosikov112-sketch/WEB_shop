@@ -11,9 +11,8 @@ app.include_router(auth.router)
 app.include_router(profile.router)
 app.include_router(products.router)
 @app.get("/", response_class=HTMLResponse)
-def main_page(request: Request, session = Depends(get_repo), data_user: dict = Depends(get_current_user)):
-    role = data_user['role']
+def main_page(request: Request, session = Depends(get_repo)):
     repo = ProductRepository(session)
     products = repo.get_all_products()
 
-    return templates.TemplateResponse(request=request, name="main.html", context={'products': products, 'role': role})
+    return templates.TemplateResponse(request=request, name="main.html", context={'products': products})
