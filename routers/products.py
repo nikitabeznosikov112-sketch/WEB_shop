@@ -14,7 +14,7 @@ def product_card(request: Request, product_id: int,  user_data = Depends(get_cur
     repo = ProductRepository(session)
 
     product = repo.get_product(product_id)
-    return templates.TemplateResponse(request=request, name='product.html', context={'user_id': user_id, 'role': role, 'product': product})
+    return templates.TemplateResponse(request=request, name='product.html', context={'user_id': user_id, 'role': role, 'product': product, 'seller': product.seller})
 
 
 

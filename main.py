@@ -9,7 +9,7 @@ app = FastAPI()
 
 app.include_router(auth.router)
 app.include_router(profile.router)
-
+app.include_router(products.router)
 @app.get("/", response_class=HTMLResponse)
 def main_page(request: Request, session = Depends(get_repo), data_user: dict = Depends(get_current_user)):
     role = data_user['role']

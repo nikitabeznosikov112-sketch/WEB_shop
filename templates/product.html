@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <title>{{ product.name }}</title>
+    </head>
+    <body>
+        <span>{{ product.name }}</span>
+        <p>{{ product.description }}</p>
+        <b>{{ seller.name }}</b>
+        <div>{{ product.price }}</div>
+        {% if role == 'client' %}
+        <a href="/deals/create">Приобрести</a>
+        {% endif %}        
+    </body>
+</html>
