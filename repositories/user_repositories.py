@@ -111,6 +111,9 @@ class ProductRepository:
     def __init__(self, session: Session):
         self.session = session
 
+    def get_product(self, product_id):
+        return self.session.query(Product).filter_by(id=product_id).first()
+    
     def create_product(self, seller_id: int, name: str, description: str, price: int):
         product = Product(name=name, seller=seller_id, price=price, description=description)
         self.session.add(product)
