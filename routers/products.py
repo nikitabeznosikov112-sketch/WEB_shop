@@ -16,7 +16,7 @@ def product_card(request: Request, product_id: int,  user_data = Depends(get_cur
     product = repo.get_product(product_id)
     return templates.TemplateResponse(request=request, name='product.html', context={'user_id': user_id, 'role': role, 'product': product, 'seller': product.seller})
 
-@router.get('/{product_id}', response_class=HTMLResponse)
+@router.get('/{product_id}/settings', response_class=HTMLResponse)
 def product_settings(request: Request, product_id: int, user_data = Depends(get_current_user), session = Depends(get_repo)):
     role = user_data['role']
     user_id = user_data['user_id']
@@ -26,4 +26,6 @@ def product_settings(request: Request, product_id: int, user_data = Depends(get_
     return templates.TemplateResponse(request=request, name='settings_product.html', context={'user_id': user_id, 'role': role, 'product': product, 'seller': product.seller})
 
 
+
+ 
 

@@ -111,11 +111,12 @@
     </style>
 </head>
 <body>
+    <a href="/">Назад</a>
     <div class="product-card">
         <div>
             {% if user_id == seller.id and user_id == product.seller_id %}
             <div>Это ваш товар</div>
-            <a href="/{{ product_id }}/settings">Настроить</a>
+            <a href="/product/{{ product.id }}/settings">Настроить</a>
             {% endif %}
             <div class="section-label">Название товара</div>
             <div class="product-title">{{ product.name }}</div>

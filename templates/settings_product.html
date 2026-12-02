@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        {% if role != 'seller' %}
+        <title>Ошибка пользователя</title>
+        {% else %}
+        <title>Настройки товара №{{ product.id }}</title>
+        {% endif %}
+    </head>
+    <body>
+        {% if role == 'seller' and user_id == product.seller_id %}
+        <a href="/product/{{ product.id }}">Назад</a>
+        {% if product.status == True %}
+        <b>Данный товар активен, его видят другие пользователи</b>
+        {% else %}
+        <b>Данный товар неактивен, пользователи его не видят</b>
+        {% endif %}
+        <span>Наименование товара {{ product.name }}</span>
+        <a href="/product/{{ product.id }}/settings/change_name">Изменить наименование</a>
+        <span>Описание товара: {{ product.description }}</span>
+        <a href="/product/{{ product.id }}/settings/change_description">Изменить описание</a>
+        <span>Цена: {{ product.price }} Руб.</span>
+        <a href="/product/{{ product.id }}/settings/change_price">Изменить цену</a>
+        <span>ID товара: {{ product.id }}</span>
+        <span>Дата публикации товара: {{ product.date }}</span>
+        <span>Количество заинтересованных: {{ product.favorites }}</span>
+        {% else %}
+        <p>Ты не туда зашел, дружище. Этот товар принадлежит другому.</p>
+        <a href="/">Главное меню</a>
+        {% endif %}
+    </body>
+</html>
