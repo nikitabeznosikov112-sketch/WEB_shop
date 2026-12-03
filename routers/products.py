@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, Request, Form
 from fastapi.responses import HTMLResponse, RedirectResponse
 from repositories.user_repositories import ProductRepository
 from dependencies import get_repo, get_current_user
@@ -24,6 +24,18 @@ def product_settings(request: Request, product_id: int, user_data = Depends(get_
 
     product = repo.get_product(product_id)
     return templates.TemplateResponse(request=request, name='settings_product.html', context={'user_id': user_id, 'role': role, 'product': product, 'seller': product.seller})
+
+@router.get('/{product_id}/settings/change_name', response_class=HTMLResponse)
+def change_product_name(request: Request, product_id: int, user_data = Depends(get_current_user), session = Depends(get_repo)):
+    repo = ProductRepository(session)
+    product = repo.get_product(product_id)
+    return templates.TemplateResponse(request=request, name='change_product_name.html', context={'product': product})
+
+@router.post('/{product_id}/settings/change_name_confirm')
+def confirm_change_product_name(product_id: int, new_name: str = Form(...), user = Depends(get_current_user), session = Depends(get_repo)):
+    repo = ProductRepository(session)
+    repo.change_name(product_id, new_name)
+    return RedirectResponse(url=f'/product/{product_id}', status_code=303)
 
 
 

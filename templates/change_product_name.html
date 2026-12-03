@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <title>Изменение наименования товара</title>
+    </head>
+    <body>
+        <a href="/product/{{ product.id }}/settings">Назад</a>
+        <form action="/product/{{ product.id }}/settings/change_name_confirm" method="POST">
+            <input type="text", name="new_name", value="{{ product.name }}", placeholder="Новое наименование", required>
+            <button type="submit">Изменить наименование</button>
+        </form>
+    </body>
+</html>

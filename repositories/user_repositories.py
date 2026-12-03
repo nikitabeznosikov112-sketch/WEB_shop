@@ -137,6 +137,16 @@ class ProductRepository:
     def get_all_products(self):
         return self.session.query(Product).filter_by(status=True).all()
 
+    def change_name(self, product_id, new_name):
+        product = self.session.query(Product).filter_by(id=product_id).first()
+        product.name = new_name
+        try:
+            self.session.commit()
+            return True
+        except Exception:
+            self.session.rollback()
+            return False
+
 class ClientRepository:
     def __init__(self, session: Session):
         self.session = session
