@@ -37,7 +37,16 @@ def confirm_change_product_name(product_id: int, new_name: str = Form(...), user
     repo.change_name(product_id, new_name)
     return RedirectResponse(url=f'/product/{product_id}', status_code=303)
 
+@router.get('/{product_id}/settings/change_description', response_class=HTMLResponse)
+def change_product_description(request: Request, product_id: int, user_data = Depends(get_current_user), session = Depends(get_repo)):
+    repo = ProductRepository(session)
+    product = repo.get_product(product_id)
+    return templates.TemplateResponse(request=request, name='change_product_description.html', context={'product': product})
 
-
+@router.post('/{product_id}/settings/change_description_confirm')
+def confirm_change_product_description(product_id: int, new_description: str = Form(...), user = Depends(get_current_user), session = Depends(get_repo)):
+    repo = ProductRepository(session)
+    repo.change_description(product_id, new_description)
+    return RedirectResponse(url=f'/product/{product_id}', status_code=303)
  
 

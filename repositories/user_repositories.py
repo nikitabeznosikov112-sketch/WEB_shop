@@ -147,6 +147,16 @@ class ProductRepository:
             self.session.rollback()
             return False
 
+    def change_description(self, product_id, new_description):
+        product = self.session.query(Product).filter_by(id=product_id).first()
+        product.description = new_description
+        try:
+            self.session.commit()
+            return True
+        except Exception:
+            self.session.rollback()
+            return False
+
 class ClientRepository:
     def __init__(self, session: Session):
         self.session = session
