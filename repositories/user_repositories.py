@@ -157,6 +157,16 @@ class ProductRepository:
             self.session.rollback()
             return False
 
+    def change_price(self, product_id, new_price):
+        product = self.session.query(Product).filter_by(id=product_id).first()
+        product.price = new_price
+        try:
+            self.session.commit()
+            return True
+        except Exception:
+            self.session.rollback()
+            return False
+
 class ClientRepository:
     def __init__(self, session: Session):
         self.session = session

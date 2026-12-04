@@ -7,6 +7,7 @@ from fastapi.templating import Jinja2Templates
 router = APIRouter(prefix='/product')
 templates = Jinja2Templates(directory='templates')
 
+#ПРЕДСТАВЛЕНИЕ ТОВАРА
 @router.get('/{product_id}', response_class=HTMLResponse)
 def product_card(request: Request, product_id: int,  user_data = Depends(get_current_user), session = Depends(get_repo)):
     role = user_data['role']
@@ -16,6 +17,7 @@ def product_card(request: Request, product_id: int,  user_data = Depends(get_cur
     product = repo.get_product(product_id)
     return templates.TemplateResponse(request=request, name='product.html', context={'user_id': user_id, 'role': role, 'product': product, 'seller': product.seller})
 
+#НАСТРОЙКИ ТОВАРА
 @router.get('/{product_id}/settings', response_class=HTMLResponse)
 def product_settings(request: Request, product_id: int, user_data = Depends(get_current_user), session = Depends(get_repo)):
     role = user_data['role']
@@ -25,6 +27,7 @@ def product_settings(request: Request, product_id: int, user_data = Depends(get_
     product = repo.get_product(product_id)
     return templates.TemplateResponse(request=request, name='settings_product.html', context={'user_id': user_id, 'role': role, 'product': product, 'seller': product.seller})
 
+#ИЗМЕНЕНИЕ НАЗВАНИЯ ТОВАРА
 @router.get('/{product_id}/settings/change_name', response_class=HTMLResponse)
 def change_product_name(request: Request, product_id: int, user_data = Depends(get_current_user), session = Depends(get_repo)):
     repo = ProductRepository(session)
@@ -37,6 +40,7 @@ def confirm_change_product_name(product_id: int, new_name: str = Form(...), user
     repo.change_name(product_id, new_name)
     return RedirectResponse(url=f'/product/{product_id}', status_code=303)
 
+#ИЗМЕНЕНИЕ ОПИСАНИЯ ТОВАРА
 @router.get('/{product_id}/settings/change_description', response_class=HTMLResponse)
 def change_product_description(request: Request, product_id: int, user_data = Depends(get_current_user), session = Depends(get_repo)):
     repo = ProductRepository(session)
@@ -47,6 +51,19 @@ def change_product_description(request: Request, product_id: int, user_data = De
 def confirm_change_product_description(product_id: int, new_description: str = Form(...), user = Depends(get_current_user), session = Depends(get_repo)):
     repo = ProductRepository(session)
     repo.change_description(product_id, new_description)
+    return RedirectResponse(url=f'/product/{product_id}', status_code=303)
+
+#ИЗМЕНЕНИЕ ЦЕНЫ ТОВАРА
+@router.get('/{product_id}/settings/change_price', response_class=HTMLResponse)
+def change_product_price(request: Request, product_id: int, user_data = Depends(get_current_user), session = Depends(get_repo)):
+    repo = ProductRepository(session)
+    product = repo.get_product(product_id)
+    return templates.TemplateResponse(request=request, name='change_product_price.html', context={'product': product})
+
+@router.post('/{product_id}/settings/change_price_confirm')
+def confirm_change_product_price(product_id: int, new_price: str = Form(...), user = Depends(get_current_user), session = Depends(get_repo)):
+    repo = ProductRepository(session)
+    repo.change_price(product_id, new_price)
     return RedirectResponse(url=f'/product/{product_id}', status_code=303)
  
 
