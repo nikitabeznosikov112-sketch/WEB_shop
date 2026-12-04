@@ -66,4 +66,13 @@ def confirm_change_product_price(product_id: int, new_price: str = Form(...), us
     repo.change_price(product_id, new_price)
     return RedirectResponse(url=f'/product/{product_id}', status_code=303)
  
+#УДАЛЕНИЕ ТОВАРА
+@router.get('/{product_id}/settings/delete_product', response_class=HTMLResponse)
+def delete_product(request: Request, product_id: int, user_data = Depends(get_current_user)):
+    return templates.TemplateResponse(request=request, name='delete_product.html', context={'product_id': product_id})
 
+@router.post('/{product_id}/settings/delete_product_confirm')
+def confirm_delete_product(product_id: int, user = Depends(get_current_user), session = Depends(get_repo)):
+    repo = ProductRepository(session)
+    repo.delete_product(product_id)
+    return RedirectResponse(url=f'/profile/', status_code=303)

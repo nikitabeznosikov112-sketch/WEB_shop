@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <title>Изменение цены товара</title>
+    </head>
+    <body>
+        <a href="/product/{{ product_id }}/settings">Назад</a>
+        <form action="/product/{{ product_id }}/settings/delete_product_confirm" method="POST">
+            <button type="submit">Удалить товар</button>
+        </form>
+    </body>
+</html>
