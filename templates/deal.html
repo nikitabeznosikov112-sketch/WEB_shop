@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <title>Сделка №{{ deal.id }}</title>
+    </head>
+    <body>
+        <span>Сделка №{{ deal.id }}</span>
+        {% if deal.active == True %}
+        <h1>Данная сделка ативна и ждет ответа продавца</h1>
+        {% elif deal.active == False and deal.status == True %}
+        <h1>Данная сделка успешно проведена</h1>
+        {% elif deal.active == False and deal.cancelled_by_client == True %}
+        <h1>Сделка отменена по инициативе покупателя</h1>
+        {% elif deal.active == False and deal.cancelled_by_seller == True %}
+        <h1>Сделка отменена по инициативе продавца</h1>
+        {% endif %}
+        <span>Данные о сделке:</span>
+        <h1>Наименование товара: {{ product.name }}</h1>
+        <h1>Покупатель: {{ client.name }} {{ client.surname }}</h1>
+        <h1>Продавец: {{ seller.name}} {{ seller.surname }}</h1>
+        <h1>Цена: {{ product.price }}</h1>
+        {% if deal.active == True and role == 'client' %}
+        <form action="/{{ deal.id }}/cancel" method="GET">
+            <button type="submit">Отменить сделку</button>
+        </form>
+        {% elif deal.active == True and role == 'seller' %}
+        <form action="/{{ deal.id }}/cancel" method="GET">
+            <button type="submit">Отменить сделку</button>
+        </form>
+        <form action="/{{ deal.id }}/commit_deal" method="GET">
+            <button type="submit">Согласовать сделку</button>
+        {% endif %}
+        </form>
+    </body>
+</html>

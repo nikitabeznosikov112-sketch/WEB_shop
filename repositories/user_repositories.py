@@ -83,7 +83,7 @@ class SellerRepository:
         return products
 
     def get_deals(self, id: int):
-        deals = self.session.query(Deal).filter_by(seller_id=id, active=True).all()
+        deals = self.session.query(Deal).filter_by(seller_id=id).all()
         if not deals:
             return False
         return deals
@@ -234,7 +234,7 @@ class ClientRepository:
             return {'error': 'Непридведенная ошибка, повторите позже'}
 
     def get_deals(self, id):
-        deals = self.session.query(Deal).filter_by(client_id=id, active=True).all()
+        deals = self.session.query(Deal).filter_by(client_id=id).all()
         if not deals:
             return False
         return deals
@@ -271,25 +271,46 @@ class DealRepositorie:
             return deal
         except Exception as e:
             return False
+        
+    def get_deal(self, deal_id):
+        return self.session.query(Deal).filter_by(id=deal_id).first()
 
-    def end_deal(self, id: int):
-        deal = self.session.query(Deal).filter_by(id=id).first()
-        deal.status=True
-        deal.active=False
+    def get_deal_other(self, product_id, seller_id, client_id):
+        deal = self.session.query(Deal).filter_by(seller_id=seller_id, product_id=product_id, client_id=client_id).first()
+        return deal.id
+    def cancel_by_client(self, deal_id):
+        deal = self.session.query(Deal).filter_by(id=deal_id).first()
+        deal.cancelled_by_client = True
+        deal.active = False
         try:
             self.session.commit()
             return True
-        except Exception as e:
+        except Exception:
             self.session.rollback()
             return False
 
-    def cancel_deal(self, id: int):
-        deal = self.session.query(Deal).filter_by(id=id).first()
-        deal.active=False
+    def cancel_by_seller(self, deal_id):
+        deal = self.session.query(Deal).filter_by(id=deal_id).first()
+        deal.cancelled_by_seller = True
+        deal.active = False
         try:
             self.session.commit()
             return True
-        except Exception as e:
+        except Exception:
+            self.session.rollback()
+            return False
+
+    def finish_deal(self, deal_id, product_id):
+        deal = self.session.query(Deal).filter_by(id=deal_id).first()
+        product = self.session.query(Product).filter_by(id=product_id).first()
+        product.status = False
+        deal.status = True
+        deal.active = False
+        try:
+            self.session.commit()
+            return True
+        except Exception:
+            self.session.rollback()
             return False
 
 

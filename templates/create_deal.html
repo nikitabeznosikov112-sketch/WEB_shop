@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <title>Заключение сделки</title>
+    </head>
+    <body>
+        <a href="/">Назад</a>
+        <h1>Вы уверены что хотите заключить данную сделку</h1>
+        <span>Данные о сделке:</span>
+        <h1>Наименование товара: {{ product.name }}</h1>
+        <h1>Продавец: {{ seller.name}} {{ seller.surname }}</h1>
+        <h1>Цена: {{ product.price }}</h1>
+        <form action="/deal/creating/seller/{{ seller.id }}/product/{{ product.id }}/client/{{ client_id }}/confirm" method="POST">
+            <button type="submit">Заключить сделку</button>
+        </form>
+    </body>
+</html>

@@ -133,7 +133,9 @@
         </div>
 
         {% if role == 'client' %}
-        <a href="/deals/create" class="buy-button">Приобрести</a>
+        <form action="/deal/creating/seller/{{ seller.id }}/product/{{ product.id }}/client/{{ user_id }}" method="GET">
+            <button type="submit">Приобрести</button>
+        </form>
         {% endif %}
     </div>
 </body>

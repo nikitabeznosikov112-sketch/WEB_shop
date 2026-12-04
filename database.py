@@ -53,9 +53,9 @@ class Deal(Base):
     seller_id = Column(Integer, ForeignKey('sellers.id'), nullable=False)
     client_id = Column(Integer, ForeignKey('clients.id'), nullable=False)
     product_id = Column(Integer, ForeignKey('products.id'), nullable=False)
-    status = Column(Boolean, nullable=False)
+    status = Column(Boolean, nullable=False, default=False)
     cancelled_by_client = Column(Boolean, nullable=False, default=False)
-    cancelled_by_seller = Column(Boolean, nullable=False, default = False)
+    cancelled_by_seller = Column(Boolean, nullable=False, default=False)
     date = Column(DateTime(timezone=True), nullable=False, default=func.now())
     active = Column(Boolean, nullable=False, default=True)
 
