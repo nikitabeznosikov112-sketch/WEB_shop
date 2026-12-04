@@ -16,7 +16,7 @@ def show_profile(request: Request, session = Depends(get_repo), user_data: dict 
     repo = SellerRepository(session) if role == 'seller' else ClientRepository(session)
     user = repo.get_by_id(user_id)
     if role == "seller":
-        products = repo.get_active_products(user_id)
+        products = repo.get_products(user_id)
     deals = repo.get_deals(user_id)
 
     if role == 'seller':

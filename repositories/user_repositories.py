@@ -76,8 +76,8 @@ class SellerRepository:
             self.session.rollback()
             return False
         
-    def get_active_products(self, id: int):
-        products = self.session.query(Product).filter_by(seller_id=id, status=True).all()
+    def get_products(self, id: int):
+        products = self.session.query(Product).filter_by(seller_id=id).all()
         if not products:
             return False
         return products
@@ -160,6 +160,19 @@ class ProductRepository:
     def change_price(self, product_id, new_price):
         product = self.session.query(Product).filter_by(id=product_id).first()
         product.price = new_price
+        try:
+            self.session.commit()
+            return True
+        except Exception:
+            self.session.rollback()
+            return False
+
+    def change_status(self, product_id):
+        product = self.session.query(Product).filter_by(id=product_id).first()
+        if product.status == True:
+            product.status = False
+        else:
+            product.status = True
         try:
             self.session.commit()
             return True

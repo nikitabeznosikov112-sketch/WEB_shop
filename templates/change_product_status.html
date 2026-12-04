@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <title>Изменение статуса товара</title>
+    </head>
+    <body>
+        {% if product.status == True %}
+        <form action="/product/{{ product.id }}/settings/confirm_change_product_status", method="POST">
+            <button type="submit">Деактивировать товар</button>
+            <span>Пользователи не будут видеть ваш товар</span>
+        </form>
+        {% else %}
+        <form action="/product/{{ product.id }}/settings/confirm_change_product_status", method="POST">
+            <button type="submit">Активировать товар</button>
+            <span>Пользователи снова будут видеть ваш товар</span>
+        </form>
+        {% endif %}
+    </body>
+</html>

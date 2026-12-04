@@ -76,3 +76,16 @@ def confirm_delete_product(product_id: int, user = Depends(get_current_user), se
     repo = ProductRepository(session)
     repo.delete_product(product_id)
     return RedirectResponse(url=f'/profile/', status_code=303)
+
+#ИЗМЕНЕНИЕ СТАТУСА ТОВАРА
+@router.get('/{product_id}/settings/change_product_status', response_class=HTMLResponse)
+def change_product_status(request: Request, product_id: int, user_data = Depends(get_current_user), session = Depends(get_repo)):
+    repo = ProductRepository(session)
+    product = repo.get_product(product_id)
+    return templates.TemplateResponse(request=request, name='change_product_status.html', context={'product': product})
+
+@router.post('/{product_id}/settings/confirm_change_product_status')
+def confirm_change_product_status(product_id: int, user = Depends(get_current_user), session = Depends(get_repo)):
+    repo = ProductRepository(session)
+    repo.change_status(product_id)
+    return RedirectResponse(url=f'/product/{product_id}/settings', status_code=303)

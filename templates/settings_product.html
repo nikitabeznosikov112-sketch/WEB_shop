@@ -25,7 +25,11 @@
         <span>ID товара: {{ product.id }}</span>
         <span>Дата публикации товара: {{ product.date }}</span>
         <span>Количество заинтересованных: {{ product.favorites }}</span>
-        <a href="/product/{{ product.id }}/settings/disactivate_product">Деактировать товар</a>
+        {% if product.status == True %}
+        <a href="/product/{{ product.id }}/settings/change_product_status">Деактивировать товар</a>
+        {% else %}
+        <a href="/product/{{ product.id }}/settings/change_product_status">Активировать товар</a>
+        {% endif %}
         <a href="/product/{{ product.id }}/settings/delete_product">Удалить товар</a>
         {% else %}
         <p>Ты не туда зашел, дружище. Этот товар принадлежит другому.</p>
