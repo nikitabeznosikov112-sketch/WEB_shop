@@ -1,29 +1,112 @@
 <!DOCTYPE html>
 <html lang="ru">
-    <head>
-        <meta charset="UTF-8">
-        <title>Доска объявлений</title>
-    </head>
-    <body>
-        <a href="/profile/">Профиль</a>
-        <a href="/auth/">Войти/Зарегистрироваться</a>
-        {% if products %}
-        {% for product in products %}
-        <div class="card">
-            <div class="card-row">
-                <span class="card-label">Наименование</span>
-                <a href="/product/{{ product.id }}">{{ product.name }}</a>
-            </div>
-            <div class="card-row">
-                <span class="card-label">Цена</span>
-                <span class="card-value">{{ product.price }}р.</span>
-            </div>
-            <div class="card-row">
-                <span class="card-label">Дата объявления</span>
-                <span class="card-value">{{ product.date }}</span>
-            </div>
+<head>
+    <meta charset="UTF-8">
+    <title>Доска объявлений</title>
+    <style>
+    :root {
+        --bg: #0f1117;
+        --card: #171a23;
+        --card-2: #1e222d;
+        --border: #2a2f3c;
+        --text: #e6e8ee;
+        --muted: #8b91a3;
+        --accent: #5b8cff;
+        --accent-hover: #4a7af0;
+        --danger: #ff5b6a;
+        --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: radial-gradient(1200px 600px at 50% -10%, #1a2040 0%, var(--bg) 60%);
+        color: var(--text);
+        min-height: 100vh;
+        padding: 32px 16px;
+        line-height: 1.5;
+    }
+
+    body > * { max-width: 640px; margin-left: auto; margin-right: auto; }
+
+    body > a {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: .08em;
+        color: var(--muted);
+        text-decoration: none;
+        margin: 0 auto 12px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--border);
+        transition: color .15s ease;
+    }
+    body > a:hover { color: var(--accent); }
+
+    .card {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 20px;
+        margin-top: 16px;
+        transition: border-color .15s ease, transform .15s ease;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    .card-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        font-size: 14px;
+    }
+
+    .card-label {
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .card-value { color: var(--text); }
+
+    .card-row a {
+        color: var(--accent);
+        font-weight: 600;
+        text-decoration: none;
+        transition: color .15s ease;
+    }
+    .card-row a:hover { color: var(--accent-hover); text-decoration: underline; }
+
+    @media (max-width: 600px) {
+        body { padding: 20px 12px; }
+    }
+    </style>
+</head>
+<body>
+    <a href="/profile/">Профиль</a>
+    <a href="/auth/">Войти/Зарегистрироваться</a>
+    {% if products %}
+    {% for product in products %}
+    <div class="card">
+        <div class="card-row">
+            <span class="card-label">Наименование</span>
+            <a href="/product/{{ product.id }}">{{ product.name }}</a>
         </div>
-        {% endfor %}
-        {% endif %}
-    </body>
+        <div class="card-row">
+            <span class="card-label">Цена</span>
+            <span class="card-value">{{ product.price }}р.</span>
+        </div>
+        <div class="card-row">
+            <span class="card-label">Дата объявления</span>
+            <span class="card-value">{{ product.date }}</span>
+        </div>
+    </div>
+    {% endfor %}
+    {% endif %}
+</body>
 </html>
