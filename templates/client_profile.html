@@ -47,6 +47,49 @@
         display: inline-block;
         margin: 0 8px 0 0;
     }
+        .section-title {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            color: var(--muted);
+            margin: 36px 0 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cards {
+            display: grid;
+            gap: 12px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px 18px;
+        }
+
+        .card-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            font-size: 14px;
+            padding: 6px 0;
+        }
+        .card-row + .card-row { border-top: 1px solid var(--border); }
+
+        .card-label {
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .card-value {
+            font-weight: 500;
+            text-align: right;
+            word-break: break-word;
+        }    
     body > form button {
         font-family: inherit;
         font-size: 14px;
@@ -127,15 +170,29 @@
         <b>{{ user.name }} {{ user.surname }}</b>
         <p>Ваша роль на площадке - Покупатель</p>
         <p>ID: {{ user.id }}</p>
-        <span>Активные сделки</span>
+        <span class="section-title">Активные сделки</span>
         {% if deals %}
-        {% for deal in deals %}
-        <b>№{{ deal.id }}</b>
-        <b>ID заказчика: {{ deal.client_id }}</b>
-        <b>Дата запроса: {{ deal.date }}</b>
-        {% endfor %}
+        <div class="cards">
+            {% for deal in deals %}
+            <div class="card">
+                <div class="card-row">
+                    <span class="card-label">Номер</span>
+                    <a class="card-value" href="/deal/{{ deal.id }}">№{{ deal.id }}</a>
+                </div>
+                <div class="card-row">
+                    <span class="card-label">ID заказчика</span>
+                    <span class="card-value">{{ deal.client_id }}</span>
+                </div>
+                <div class="card-row">
+                    <span class="card-label">Дата запроса</span>
+                    <span class="card-value">{{ deal.date }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
         {% else %}
-        <b>Активных сделок пока нету</b>
+        <b class="empty">Активных сделок пока нету</b>
         {% endif %}
+    </div>
     </body>
 </html>

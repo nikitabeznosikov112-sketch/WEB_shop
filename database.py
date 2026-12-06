@@ -20,6 +20,7 @@ class Seller(Base):
 
     deals = relationship('Deal', back_populates='seller')
     products = relationship('Product', back_populates='seller')
+    chats = relationship('Chat', back_populates='chats')
 class Product(Base):
     __tablename__ = 'products'
 
@@ -45,6 +46,8 @@ class Client(Base):
     password_hash = Column(Text, nullable=False)
 
     deal = relationship('Deal', back_populates="client")
+    chats = relationship('Chat', back_populates='client')
+
 
 class Deal(Base):
     __tablename__ = 'deals'
@@ -62,3 +65,27 @@ class Deal(Base):
     seller = relationship('Seller', back_populates='deals')
     product = relationship('Product', back_populates='deal')
     client = relationship('Client', back_populates='deal')
+
+class Chat(Base):
+    __tablename__ = 'chats'
+
+    id = Column(Integer, primary_key=True)
+    seller_id = Column(Integer, ForeignKey('sellers.id'), nullable=False)
+    client_id = Column(Integer, ForeignKey('clients.id'), nullable=False)
+    theme = Column(String, nullable=False)
+
+    seller = relationship('Seller', back_populates='chats')
+    client = relationship('Client', back_populates='chats')
+    messages = relationship('Message', back_populates='chat')
+
+class Message(Base):
+    __tablename__ = 'messages'
+
+    id = Column(Integer, primary_key=True)
+    content = Column(Text, nullable=False)
+    date = Column(DateTime(timezone=True), nullable=False, default=func.now())
+    seller_id = Column(Integer, ForeignKey('sellers.id'), nullable=False)
+    client_id = Column(Integer, ForeignKey('clients.id'), nullable=False)
+    chat_id = Column(Integer, ForeignKey('chats.id'))
+
+    chat = relationship('Chat', back_populates='messages')
