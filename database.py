@@ -73,7 +73,7 @@ class Chat(Base):
     seller_id = Column(Integer, ForeignKey('sellers.id'), nullable=False)
     client_id = Column(Integer, ForeignKey('clients.id'), nullable=False)
     theme = Column(String, nullable=False)
-
+    active = Column(Boolean, nullable=False, default=True)
     seller = relationship('Seller', back_populates='chats')
     client = relationship('Client', back_populates='chats')
     messages = relationship('Message', back_populates='chat')

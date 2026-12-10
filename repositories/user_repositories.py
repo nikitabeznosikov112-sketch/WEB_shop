@@ -1,4 +1,4 @@
-from database import Seller, Product, Deal, Client
+from database import Seller, Product, Deal, Client, Chat, Message
 from sqlalchemy.orm import Session
 from werkzeug.security import generate_password_hash, check_password_hash
 from jose import jwt
@@ -300,9 +300,9 @@ class DealRepositorie:
             self.session.rollback()
             return False
 
-    def finish_deal(self, deal_id, product_id):
+    def finish_deal(self, deal_id):
         deal = self.session.query(Deal).filter_by(id=deal_id).first()
-        product = self.session.query(Product).filter_by(id=product_id).first()
+        product = deal.product
         product.status = False
         deal.status = True
         deal.active = False
@@ -313,6 +313,25 @@ class DealRepositorie:
             self.session.rollback()
             return False
 
+class ChatRepositoiry():
+    def __init__(self, session: Session):
+        self.session = session
+
+    def create_chat(self, theme: str, seller_id: int, client_id: int):
+        if self.session.query(Chat).filter_by(theme=theme, seller_id=seller_id, client_id=client_id).first():
+            return False
+        chat = Chat(theme=theme, seller_id=seller_id, client_id=client_id)
+        self.session.add(chat)
+        try:
+            self.session.commit()
+            return True
+        except Exception:
+            self.session.rollback()
+            return False
+
+    def delete_chat(self, chat_id: int):
+        if not self.session.query(Chat).filter_by(Chat)
+        
 
 
     
