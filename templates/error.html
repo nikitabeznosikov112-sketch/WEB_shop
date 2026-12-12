@@ -1,10 +1,143 @@
 <!DOCTYPE html>
 <html lang="ru">
-    <head>
-        <title>Ошибка</title>
-        <meta charset="UTF-8">
-    </head>
-    <body>
-        <b>Если ты тут, ты делал что-то не то. Чтобы ты не хотел сделать, этого не произошло</b>
-    </body>
+<head>
+    <meta charset="UTF-8">
+    <title>ТЫ ЧТО НАТВОРИЛ?!</title>
+    <style>
+    :root {
+        --bg: #1a0b0b;
+        --card: #2a1010;
+        --border: #ff3b3b;
+        --text: #ffe8e8;
+        --muted: #d99a9a;
+        --acid: #b6ff00;
+        --hot: #ff00aa;
+        --warning: #ffcc00;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+        font-family: "Comic Sans MS", "Segoe UI", cursive, sans-serif;
+        background:
+            repeating-linear-gradient(45deg, #1a0b0b 0 20px, #221010 20px 40px),
+            var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        animation: shake 0.4s infinite alternate;
+    }
+
+    @keyframes shake {
+        from { transform: translateX(-2px) rotate(-0.3deg); }
+        to   { transform: translateX(2px) rotate(0.3deg); }
+    }
+
+    .oops {
+        max-width: 640px;
+        width: 100%;
+        background: var(--card);
+        border: 4px dashed var(--border);
+        border-radius: 0 30px 0 30px;
+        padding: 36px 32px;
+        text-align: center;
+        box-shadow:
+            8px 8px 0 var(--border),
+            -8px -8px 0 var(--hot),
+            0 0 60px rgba(255, 59, 59, 0.4);
+        position: relative;
+    }
+
+    .oops::before {
+        content: "⚠";
+        position: absolute;
+        top: -42px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 64px;
+        color: var(--warning);
+        text-shadow: 3px 3px 0 var(--border);
+        animation: pulse 0.8s infinite alternate;
+    }
+
+    @keyframes pulse {
+        from { transform: translateX(-50%) scale(1); }
+        to   { transform: translateX(-50%) scale(1.2); }
+    }
+
+    h1 {
+        font-size: 38px;
+        line-height: 1.1;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--warning);
+        text-shadow: 3px 3px 0 var(--border), 6px 6px 0 var(--hot);
+        margin: 20px 0 24px;
+    }
+
+    .sub {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 18px;
+    }
+
+    .sub span {
+        background: var(--acid);
+        color: #111;
+        padding: 2px 8px;
+        border-radius: 6px;
+        display: inline-block;
+        transform: rotate(-2deg);
+        box-shadow: 3px 3px 0 #111;
+    }
+
+    .stamp {
+        display: inline-block;
+        margin: 18px auto 8px;
+        padding: 10px 18px;
+        font-size: 18px;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--border);
+        border: 3px solid var(--border);
+        border-radius: 8px;
+        transform: rotate(-4deg);
+        animation: stamp 1.2s infinite alternate;
+    }
+
+    @keyframes stamp {
+        from { transform: rotate(-4deg) scale(1); }
+        to   { transform: rotate(2deg) scale(1.05); }
+    }
+
+    .footer {
+        margin-top: 22px;
+        font-size: 13px;
+        color: var(--muted);
+        font-style: italic;
+    }
+
+    .footer b { color: var(--hot); }
+
+    @media (max-width: 600px) {
+        h1 { font-size: 26px; }
+        .oops { padding: 28px 18px; }
+        .oops::before { font-size: 48px; top: -32px; }
+        .sub { font-size: 16px; }
+    }
+    </style>
+</head>
+<body>
+    <div class="oops">
+        <h1>ОШИБКА!<br>ТЫ ДЕЛАЛ ЧТО-ТО НЕ ТО</h1>
+        <p class="sub">Что бы ты ни хотел сделать — <span>ЭТОГО НЕ ПРОИЗОШЛО</span></p>
+        <div class="stamp">НИЧЕГО НЕ ВЫШЛО</div>
+        <p class="footer">Ты не должен был этого видеть. Но ты <b>видишь</b>. Поздравляем.</p>
+    </div>
+</body>
 </html>

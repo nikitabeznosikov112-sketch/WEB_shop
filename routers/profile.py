@@ -17,12 +17,14 @@ def show_profile(request: Request, session = Depends(get_repo), user_data: dict 
     user = repo.get_by_id(user_id)
     if role == "seller":
         products = repo.get_products(user_id)
-    deals = repo.get_deals(user_id)
+    active_deals = repo.get_active_deals(user_id)
+    inactive_deals = repo.get_canceled_deals(user_id)
+    completed_deals = repo.get_completed_deals(user_id)
 
     if role == 'seller':
-        return templates.TemplateResponse(request=request, name='seller_profile.html', context={'user': user, 'products': products, 'deals': deals})
+        return templates.TemplateResponse(request=request, name='seller_profile.html', context={'user': user, 'products': products, 'active_deals': active_deals, 'inactive_deals': inactive_deals, 'completed_deals': completed_deals})
     else:
-        return templates.TemplateResponse(request=request, name='client_profile.html', context={'user': user, 'deals': deals})
+        return templates.TemplateResponse(request=request, name='client_profile.html', context={'user': user, 'active_deals': active_deals, 'inactive_deals': inactive_deals, 'completed_deals': completed_deals})
 
 @router.post("/create_product", response_class=HTMLResponse)
 def create_poduct(request: Request, session = Depends(get_repo), user_data: dict = Depends(get_current_user)): 

@@ -82,12 +82,19 @@ class SellerRepository:
             return False
         return products
 
-    def get_deals(self, id: int):
-        deals = self.session.query(Deal).filter_by(seller_id=id).all()
+    def get_active_deals(self, id: int):
+        deals = self.session.query(Deal).filter_by(seller_id=id, active=True).all()
         if not deals:
             return False
         return deals
 
+    def get_completed_deals(self, id: int):
+        deals = self.session.query(Deal).filter_by(seller_id=id, status=True).all()
+        return deals
+
+    def get_canceled_deals(self, id: int):
+        deals = self.session.query(Deal).filter_by(seller_id=id, active=False, status=False).all()
+        return deals
     def delete_account(self, id: int):
         user = self.session.query(Seller).filter_by(id=id).first()
         self.session.delete(user)
@@ -233,10 +240,18 @@ class ClientRepository:
             self.session.rollback()
             return {'error': 'Непридведенная ошибка, повторите позже'}
 
-    def get_deals(self, id):
-        deals = self.session.query(Deal).filter_by(client_id=id).all()
+    def get_active_deals(self, id: int):
+        deals = self.session.query(Deal).filter_by(client_id=id, active=True, status=False).all()
         if not deals:
             return False
+        return deals
+
+    def get_completed_deals(self, id: int):
+        deals = self.session.query(Deal).filter_by(client_id=id, status=True, active=False).all()
+        return deals
+
+    def get_canceled_deals(self, id: int):
+        deals = self.session.query(Deal).filter_by(client_id=id, active=False, status=False).all()
         return deals
 
     def delete_account(self, id: int):
@@ -282,6 +297,8 @@ class DealRepositorie:
         deal = self.session.query(Deal).filter_by(id=deal_id).first()
         deal.cancelled_by_client = True
         deal.active = False
+        product = deal.product
+        product.status = False
         try:
             self.session.commit()
             return True
@@ -293,6 +310,8 @@ class DealRepositorie:
         deal = self.session.query(Deal).filter_by(id=deal_id).first()
         deal.cancelled_by_seller = True
         deal.active = False
+        product = deal.product
+        product.status = False
         try:
             self.session.commit()
             return True
