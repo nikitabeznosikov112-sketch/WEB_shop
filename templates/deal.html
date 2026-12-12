@@ -22,16 +22,16 @@
         <h1>Продавец: {{ seller.name}} {{ seller.surname }}</h1>
         <h1>Цена: {{ product.price }}</h1>
         {% if deal.active == True and role == 'client' %}
-        <form action="/{{ deal.id }}/cancel" method="GET">
+        <form action="/deal/{{ deal.id }}/cancel" method="GET">
             <button type="submit">Отменить сделку</button>
         </form>
         {% elif deal.active == True and role == 'seller' %}
-        <form action="/{{ deal.id }}/cancel" method="GET">
+        <form action="/deal/{{ deal.id }}/cancel" method="GET">
             <button type="submit">Отменить сделку</button>
         </form>
-        <form action="/{{ deal.id }}/commit_deal" method="GET">
+        <form action="/deal/{{ deal.id }}/commit_deal" method="GET">
             <button type="submit">Согласовать сделку</button>
-        {% endif %}
         </form>
+        {% endif %}
     </body>
 </html>

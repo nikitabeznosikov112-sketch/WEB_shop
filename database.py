@@ -20,7 +20,7 @@ class Seller(Base):
 
     deals = relationship('Deal', back_populates='seller')
     products = relationship('Product', back_populates='seller')
-    chats = relationship('Chat', back_populates='chats')
+    chats = relationship('Chat', back_populates='seller')
 class Product(Base):
     __tablename__ = 'products'
 

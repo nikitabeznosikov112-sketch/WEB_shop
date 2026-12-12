@@ -330,13 +330,4 @@ class ChatRepositoiry():
             return False
 
     def delete_chat(self, chat_id: int):
-        if not self.session.query(Chat).filter_by(Chat)
-        
-
-
-    
-
-
-
-
-    
+        return "В разработке"

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <title>Отмена сделки</title>
+    </head>
+    <body>
+        <a href="/deal/{{ deal_id }}">Назад</a>
+        {% if role == "seller" %}
+        <a>Вы уверены что хотите отказаться от сделки?</a>
+        {% else %}
+        <a>Вы уверены что хотите отменить сделку?</a>
+        {% endif %}
+        <form action="/deal/{{ deal_id }}/cancel/confirm", method="POST">
+            <button type="submit">Подтвердить</button>
+        </form>
+    </body>
+</html>
