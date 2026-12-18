@@ -348,5 +348,18 @@ class ChatRepositoiry():
             self.session.rollback()
             return False
 
-    def delete_chat(self, chat_id: int):
-        return "В разработке"
+    def get_chats(self, user_id: int, role: str):
+        if role == 'seller':
+            return self.session.query(Chat).filter_by(seller_id=user_id).all()
+        elif role == 'client':
+            return self.session.query(Chat).filter_by(client_id=user_id).all()
+        return None
+    
+    def show_chat(self, chat_id: int):
+        chat = self.session.query(Chat).filter_by(id=chat_id).first()
+        if not chat:
+            return None
+        return chat
+
+    def delete_chat(self, chat_id):
+        chat = self.session.query(Chat).filter_by(id=chat_id).first()
